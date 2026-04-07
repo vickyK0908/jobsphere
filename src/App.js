@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -8,9 +8,19 @@ import Jobs from "./pages/Jobs";
 import JobDetails from "./pages/JobDetails";
 import Profile from "./pages/Profile";
 
+function getBasename() {
+  if (typeof window === "undefined") {
+    return "";
+  }
+
+  return window.location.pathname.startsWith("/jobsphere") ? "/jobsphere" : "";
+}
+
 function App() {
+  const basename = getBasename();
+
   return (
-    <Router>
+    <Router basename={basename}>
       <Navbar />
 
       <Routes>
@@ -18,9 +28,10 @@ function App() {
         <Route path="/jobs" element={<Jobs />} />
         <Route path="/job/:id" element={<JobDetails />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <Home />
+      <Footer />
     </Router>
   );
 }
