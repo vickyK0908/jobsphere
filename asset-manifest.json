@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/jobspheremain/static/css/main.c4d601fd.css",
+    "main.js": "/jobspheremain/static/js/main.a12162c9.js",
+    "index.html": "/jobspheremain/index.html",
+    "main.c4d601fd.css.map": "/jobspheremain/static/css/main.c4d601fd.css.map",
+    "main.a12162c9.js.map": "/jobspheremain/static/js/main.a12162c9.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c4d601fd.css",
+    "static/js/main.a12162c9.js"
+  ]
+}
